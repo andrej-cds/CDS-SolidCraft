@@ -207,11 +207,16 @@ fn about(app: &mut SolveApp, ctx: &egui::Context) {
         return;
     }
     let mut close_gold = false;
-    let icon = ctx.data_mut(|d| d.get_temp::<egui::TextureHandle>(egui::Id::new("sc_about_icon"))).or_else(|| {
-        let rgba = solidcraft_viewport::app_icon::rgba(128).ok()?;
-        let tex = ctx.load_texture("sc_about_icon", egui::ColorImage::from_rgba_unmultiplied([128, 128], &rgba), Default::default());
-        ctx.data_mut(|d| d.insert_temp(egui::Id::new("sc_about_icon"), tex.clone()));
-        Some(tex)
+    thread_local! {
+        static ABOUT_ICON: std::cell::RefCell<Option<egui::TextureHandle>> = const { std::cell::RefCell::new(None) };
+    }
+    let icon = ABOUT_ICON.with(|cell| {
+        let mut cell = cell.borrow_mut();
+        if cell.is_none() {
+            let rgba = solidcraft_viewport::app_icon::rgba(128).ok()?;
+            *cell = Some(ctx.load_texture("sc_about_icon", egui::ColorImage::from_rgba_unmultiplied([128, 128], &rgba), Default::default()));
+        }
+        cell.clone()
     });
     let (closed, action) = ui_kit::Window::new(egui::Id::unique("sc_about"), "help", solidcraft_ui_text::tr_label("About SolidLab"))
         .cards(2.0)
