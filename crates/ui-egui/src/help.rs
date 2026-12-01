@@ -207,14 +207,12 @@ fn about(app: &mut SolveApp, ctx: &egui::Context) {
         return;
     }
     let mut close_gold = false;
-    let icon = ctx
-        .data_mut(|d| d.get_temp::<egui::TextureHandle>(egui::Id::new("sc_about_icon")))
-        .or_else(|| {
-            let rgba = solidcraft_viewport::app_icon::rgba(128).ok()?;
-            let tex = ctx.load_texture("sc_about_icon", egui::ColorImage::from_rgba_unmultiplied([128, 128], &rgba), Default::default());
-            ctx.data_mut(|d| d.insert_temp(egui::Id::new("sc_about_icon"), tex.clone()));
-            Some(tex)
-        });
+    let icon = ctx.data_mut(|d| d.get_temp::<egui::TextureHandle>(egui::Id::new("sc_about_icon"))).or_else(|| {
+        let rgba = solidcraft_viewport::app_icon::rgba(128).ok()?;
+        let tex = ctx.load_texture("sc_about_icon", egui::ColorImage::from_rgba_unmultiplied([128, 128], &rgba), Default::default());
+        ctx.data_mut(|d| d.insert_temp(egui::Id::new("sc_about_icon"), tex.clone()));
+        Some(tex)
+    });
     let (closed, action) = ui_kit::Window::new(egui::Id::unique("sc_about"), "help", solidcraft_ui_text::tr_label("About SolidLab"))
         .cards(2.0)
         .actions("", "ui.close", None)
@@ -225,7 +223,11 @@ fn about(app: &mut SolveApp, ctx: &egui::Context) {
                 }
                 ui.vertical(|ui| {
                     ui.label(egui::RichText::new("SolidLab").size(26.0).strong().color(crate::brand::CDS_GOLD));
-                    ui_kit::text(ui, &tr!("help.build", version = VERSION, commit = COMMIT, date = BUILD_DATE), ui_kit::Text::Report("version", false));
+                    ui_kit::text(
+                        ui,
+                        &tr!("help.build", version = VERSION, commit = COMMIT, date = BUILD_DATE),
+                        ui_kit::Text::Report("version", false),
+                    );
                     ui_kit::text(
                         ui,
                         solidcraft_ui_text::tr_label("Open-source parametric 3D CAD in Rust. Licensed MIT OR Apache-2.0."),
@@ -253,7 +255,9 @@ fn about(app: &mut SolveApp, ctx: &egui::Context) {
             );
             ui_kit::text(
                 ui,
-                solidcraft_ui_text::tr_label("Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below."),
+                solidcraft_ui_text::tr_label(
+                    "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.",
+                ),
                 ui_kit::Text::Note("based_on"),
             );
             crate::policy::note(app, ui, "about:managed");
