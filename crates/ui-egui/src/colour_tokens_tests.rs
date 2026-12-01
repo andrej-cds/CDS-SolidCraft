@@ -200,7 +200,8 @@ const ALLOWED_LITERALS: &[(&str, usize, &str)] = &[
          the literals below viewport.rs's mid-file test items (#13497), and the black used to shade the ink highlight token",
     ),
     ("toolbar.rs", 1, "the version text"),
-    ("brand.rs", 1, "CDS fork: the gold of the name SolidLab"),
+    ("brand.rs", 2, "CDS fork: the gold of the name SolidLab and of the About window's Close button"),
+    ("help.rs", 1, "CDS fork: the black text on the gold Close button of the About window"),
     ("look/glyphs.rs", 3, "CDS fork: the gold SolidCraft mark"),
     ("ui_kit/panel.rs", 1, "CDS fork: the gold SolidCraft mark in the panel header"),
 ];
