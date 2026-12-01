@@ -1214,7 +1214,7 @@ fn newer_drawing_notices_put_the_name_in_the_translated_sentence() {
         assert!(!error && text.starts_with("Die Zeichnung „Plate {format}“") && text.contains(&expected), "{text}");
         assert!(app.messages.iter().any(|message| {
             !message.error
-                && message.text.starts_with("SolidCraft konnte")
+                && message.text.starts_with("SolidLab konnte")
                 && message.text.contains("future_ink_type")
                 && message.text.contains("in der Zeichnung „Plate {format}“")
         }));

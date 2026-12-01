@@ -7,7 +7,7 @@ fn test_only(attrs: &[syn::Attribute]) -> bool {
 }
 
 /// No caller may bypass the kit for a matching control.
-const ALLOWED: &[(&str, usize, &str)] = &[];
+const ALLOWED: &[(&str, usize, &str)] = &[("help.rs", 1, "CDS fork: the gold Close button of the About window (#C8A96E)")];
 
 #[derive(Default)]
 struct Guard {
