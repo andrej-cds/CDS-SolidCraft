@@ -554,7 +554,7 @@ fn help_menu_checks_with_automatic_checks_off_and_offers_installation() {
     assert!(h.app.updater.open);
     assert!(h.app.preferences.update.skipped.is_empty());
     assert_eq!(h.app.preferences.update.remind_after, 0.0);
-    assert!(h.widget(&format!("SolidCraft by CDS {version} is available")).is_some());
+    assert!(h.widget(&format!("SolidLab {version} is available")).is_some());
     assert!(h.widget("Download and open").is_some(), "the macOS installation is offered immediately");
     assert!(h.app.updater.job.is_none());
 }
@@ -586,15 +586,15 @@ fn help_check_shows_progress_and_up_to_date_then_closes() {
     tx.send(Ok(release)).unwrap();
     h.frames(2);
     assert_eq!(h.app.updater.status, Status::UpToDate);
-    assert!(h.widget("SolidCraft by CDS is up to date.").is_some());
-    assert!(h.widget("Download").is_none() && h.widget("Update now").is_none());
+    assert!(h.widget("SolidLab is up to date.").is_some());
+    assert!(h.widget("Download in web browser").is_none() && h.widget("Update now").is_none());
     let [x, y] = h.widget("Close").unwrap();
     h.call("ui.click", json!({"x": x, "y": y}));
     assert!(!h.app.updater.open);
     // Reopening during the cooldown still shows the result, without another request.
     h.app.updater.last_manual = unix_now();
     h.call("ui.help", json!({"item": "updates"}));
-    assert!(h.widget("SolidCraft by CDS is up to date.").is_some());
+    assert!(h.widget("SolidLab is up to date.").is_some());
     assert!(h.app.updater.rx.is_none());
 }
 
@@ -607,7 +607,7 @@ fn help_check_reports_network_errors_and_rate_limits_in_the_window() {
         h.frames(2);
         assert_eq!(h.app.updater.status, Status::Failed(error.to_string()));
         assert!(h.widget(&format!("Couldn't check: {error}")).is_some());
-        assert!(h.widget("SolidCraft by CDS is up to date.").is_none());
+        assert!(h.widget("SolidLab is up to date.").is_none());
         if matches!(error, FetchError::RateLimited { .. }) {
             h.call("ui.help", json!({"item": "updates"}));
             assert!(h.app.updater.rx.is_none(), "the server's rate limit is honoured");
@@ -633,7 +633,7 @@ fn help_check_result_follows_the_selected_language() {
         h.call("ui.prefs", json!({"language": language}));
         assert!(h.widget(title).is_some(), "the window title follows {language}");
         assert!(h.widget(message).is_some(), "the result follows {language}");
-        assert!(h.widget("SolidCraft by CDS is up to date.").is_none());
+        assert!(h.widget("SolidLab is up to date.").is_none());
     }
 }
 
@@ -643,7 +643,7 @@ fn help_check_explains_when_checks_are_unavailable() {
     h.app.updater.off = true;
     h.call("ui.help", json!({"item": "updates"}));
     assert!(h.widget("Update checks are not available for this installation.").is_some());
-    assert!(h.widget("SolidCraft by CDS is up to date.").is_none());
+    assert!(h.widget("SolidLab is up to date.").is_none());
     assert!(h.app.updater.rx.is_none());
 }
 
@@ -1098,7 +1098,7 @@ fn unavailable_preferences_show_disabled_update_controls_and_real_values() {
                     assert_eq!(controls[0].1.toggled(), Some(if checked { Toggled::True } else { Toggled::False }));
                 }
             }
-            let reason = solidcraft_ui_text::tr("update.check_unavailable");
+            let reason = solidcraft_ui_text::tr_by_id("update.check_unavailable");
             assert_eq!(tree.nodes.iter().filter(|(_, node)| node.role() == Role::Label && node.value() == Some(reason)).count(), 1);
             let texts: Vec<_> = h
                 .shapes
@@ -1108,12 +1108,9 @@ fn unavailable_preferences_show_disabled_update_controls_and_real_values() {
             assert!(texts.contains(&reason), "{kind:?}: the unavailable reason is painted");
             assert!(h.widget("Up to date").is_none(), "unavailability is not a successful check");
             let note = match &kind {
-                InstallKind::Web => solidcraft_ui_text::tr("update.prefs_web").to_string(),
-                InstallKind::Flatpak(id) => solidcraft_ui_text::format(
-                    "update.prefs_flatpak",
-                    &[("version", current_version()), ("command", &format!("flatpak update {id}"))],
-                ),
-                _ => solidcraft_ui_text::format("update.prefs_dev", &[("version", current_version())]),
+                InstallKind::Web => solidcraft_ui_text::tr_by_id("update.prefs_web").to_string(),
+                InstallKind::Flatpak(id) => tr!("update.prefs_flatpak", version = current_version(), command = &format!("flatpak update {id}")),
+                _ => tr!("update.prefs_dev", version = current_version()),
             };
             assert!(
                 tree.nodes.iter().any(|(_, node)| node.role() == Role::Button && node.label() == Some(note.as_str()) && !node.is_disabled()),
@@ -1158,7 +1155,7 @@ fn general_updates_show_real_status_and_time_and_check_now_uses_the_existing_fee
             assert_eq!(controls[0].1.toggled(), Some(egui::accesskit::Toggled::False));
         }
     }
-    let checked = solidcraft_ui_text::format("prefs.general.last_check", &[("time", &solidcraft_engine::crash::utc(1_700_000_000))]);
+    let checked = tr!("prefs.general.last_check", time = &solidcraft_engine::crash::utc(1_700_000_000));
     assert!(h.widget(&checked).is_some(), "the persisted check time is shown");
     let button = crate::scenario::rect_of("prefs:check_now").unwrap();
     h.step(&json!({"click":[button.center().x, button.center().y]})).unwrap();
@@ -1289,8 +1286,8 @@ fn open_update_window(managed: Option<&str>) -> (crate::scenario::Harness, Scrat
 fn a_managed_install_points_to_its_manager_instead_of_updating_itself() {
     let (mut h, _dir) = open_update_window(Some("ArtCraft Launcher"));
     assert_eq!(install_method(&mut h.app), None, "no AppImage self-replace");
-    assert!(h.widget("Update available: update SolidCraft by CDS in ArtCraft Launcher").is_some());
-    for gone in ["Update now", "Download", "Open release page"] {
+    assert!(h.widget("Update available: update SolidLab in ArtCraft Launcher").is_some());
+    for gone in ["Update now", "Download in web browser", "Open release page"] {
         assert!(h.widget(gone).is_none(), "{gone} is not offered");
     }
     assert!(h.widget("Skip this version").is_some() && h.widget("Remind me later").is_some());
@@ -1304,8 +1301,10 @@ fn an_unmanaged_install_updates_itself_as_before() {
     let (mut h, _dir) = open_update_window(None);
     assert_eq!(install_method(&mut h.app), Some(install::Method::AppImage("/home/me/SolidCraft.AppImage".into())));
     assert!(h.widget("Update now").is_some());
-    assert!(h.widget("Download").is_some());
-    assert!(h.widget("Update available: update SolidCraft by CDS in ArtCraft Launcher").is_none());
+    // Next to the one-click update, the other button only opens the file's link in the web browser,
+    // and its label says so (#22585).
+    assert!(h.widget("Download in web browser").is_some());
+    assert!(h.widget("Update available: update SolidLab in ArtCraft Launcher").is_none());
 }
 
 #[test]

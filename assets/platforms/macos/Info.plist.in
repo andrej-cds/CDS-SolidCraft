@@ -7,7 +7,7 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>SolidCraft by CDS</string>
+  <string>SolidLab</string>
   <key>CFBundleName</key>
   <string>SolidCraft</string>
   <key>CFBundleExecutable</key>
@@ -27,8 +27,6 @@
   <key>SolidCraftVersion</key>
   <string>@VERSION@</string>
   <key>CFBundleIconFile</key>
-  <string>SolidCraft</string>
-  <key>CFBundleIconName</key>
   <string>SolidCraft</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.graphics-design</string>

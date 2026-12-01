@@ -15,8 +15,8 @@
 #   macOS universal         .dmg, and the CLI as a .zip (both archs built in parallel)  packaging/macos
 #   Windows x64, x86, arm64 .msi and a portable .zip; x64 also the plain .exe      packaging/windows
 #   Web                     a .zip of the static site                              packaging/web
-#   Python                  wheels of the client (python/), each with that platform's released
-#                           solidcraft-cli, and one without a binary                packaging/python
+#   Python                  the client's wheel (python/, no binary) and each platform's released
+#                           solidcraft-cli alone, which the client downloads        packaging/python
 #
 # The main installers are also attached without the version in their names
 # (solidcraft-windows-x64.msi, solidcraft-linux-x86_64.AppImage, ...) so that
@@ -152,7 +152,7 @@ jobs:
           dpkg-deb --contents dist/release/*.deb | grep -E 'usr/bin/solidcraft$|usr/bin/solidcraft-cli$|metainfo|applications|THIRD-PARTY-LICENSES.txt'
           rpm -qip dist/release/*.rpm
           rpm -qlp dist/release/*.rpm | grep -E '/usr/bin/solidcraft$|THIRD-PARTY-LICENSES.txt'
-          tar -tzf dist/release/*.tar.gz | grep -E '/bin/solidcraft$|THIRD-PARTY-LICENSES.txt'
+          tar -tzf dist/release/solidcraft-[0-9]*-linux-*.tar.gz | grep -E '/bin/solidcraft$|THIRD-PARTY-LICENSES.txt'
           ldd target/release/solidcraft
           for appimage in dist/release/*.AppImage; do
             chmod +x "$appimage"
@@ -396,7 +396,7 @@ jobs:
           # Build outside the checkout so only dist/ comes back out of the VM.
           export CARGO_TARGET_DIR=/var/tmp/solidcraft-target
           bash packaging/freebsd/package.sh
-          tar -tzf dist/release/solidcraft-*-freebsd-x86_64.tar.gz \
+          tar -tzf dist/release/solidcraft-[0-9]*-freebsd-x86_64.tar.gz \
             | grep -E '/bin/solidcraft$|/bin/solidcraft-cli$|/share/applications/io\.tangencylabs\.solidcraft\.desktop$|/share/doc/solidcraft/THIRD-PARTY-LICENSES\.txt$'
           VM
       - name: Copy the package out of the VM
@@ -445,6 +445,8 @@ jobs:
           path: |
             target/${{ matrix.target }}/release/solidcraft
             target/${{ matrix.target }}/release/solidcraft-cli
+            target/${{ matrix.target }}/release/solidcraft-cli-bundle
+            target/${{ matrix.target }}/release/solidcraft.sym.gz
             target/${{ matrix.target }}/release/solidcraft-thumbnail-extension
             target/${{ matrix.target }}/release/solidcraft-preview-extension
           if-no-files-found: error
@@ -481,6 +483,7 @@ jobs:
         run: |
           # Artifacts don't keep the executable bit.
           chmod +x target/*-apple-darwin/release/solidcraft target/*-apple-darwin/release/solidcraft-cli \
+            target/*-apple-darwin/release/solidcraft-cli-bundle \
             target/*-apple-darwin/release/solidcraft-thumbnail-extension target/*-apple-darwin/release/solidcraft-preview-extension
           packaging/macos/package.sh --arch universal --skip-build ${MACOS_SIGN_IDENTITY:+--sign}
       - name: Remove the signing keychain and API key
