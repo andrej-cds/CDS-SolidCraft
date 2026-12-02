@@ -1,6 +1,5 @@
 {
   "en": {
-    "About SolidLab": "About SolidLab",
     "Author": "Author",
     "Company": "Company",
     "Place": "Place",
@@ -10,7 +9,6 @@
     "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below."
   },
   "sl": {
-    "About SolidLab": "O programu SolidLab",
     "Author": "Avtor",
     "Company": "Podjetje",
     "Place": "Kraj",
@@ -20,7 +18,6 @@
     "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "Zgrajeno na odprtokodnem programu SolidCraft (Tangency Labs, MIT ali Apache-2.0); izvorne licence in zasluge so spodaj."
   },
   "ar": {
-    "About SolidLab": "حول SolidLab",
     "Author": "المؤلف",
     "Company": "الشركة",
     "Place": "المكان",
@@ -30,7 +27,6 @@
     "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "مبني على SolidCraft مفتوح المصدر من Tangency Labs (MIT أو Apache-2.0)؛ التراخيص والإسنادات الأصلية أدناه."
   },
   "he": {
-    "About SolidLab": "אודות SolidLab",
     "Author": "מחבר",
     "Company": "חברה",
     "Place": "מקום",
@@ -40,7 +36,6 @@
     "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "מבוסס על SolidCraft בקוד פתוח של Tangency Labs (MIT או Apache-2.0); הרישיונות וההכרות המקוריים להלן."
   },
   "ja": {
-    "About SolidLab": "SolidLab について",
     "Author": "作者",
     "Company": "会社",
     "Place": "所在地",
@@ -50,7 +45,6 @@
     "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "Tangency Labs のオープンソース SolidCraft（MIT または Apache-2.0）に基づいています。元のライセンスとクレジットは以下のとおりです。"
   },
   "vi": {
-    "About SolidLab": "Giới thiệu SolidLab",
     "Author": "Tác giả",
     "Company": "Công ty",
     "Place": "Địa điểm",
@@ -60,7 +54,6 @@
     "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "Xây dựng trên SolidCraft mã nguồn mở của Tangency Labs (MIT hoặc Apache-2.0); giấy phép và ghi công gốc ở bên dưới."
   },
   "zh": {
-    "About SolidLab": "关于 SolidLab",
     "Author": "作者",
     "Company": "公司",
     "Place": "地点",
