@@ -308,9 +308,16 @@ fn about(app: &mut SolveApp, ctx: &egui::Context) {
                 });
             });
             ui.add_space(8.0);
-            let close = egui::Button::new(egui::RichText::new(solidcraft_ui_text::tr_label("Close")).color(egui::Color32::BLACK))
-                .fill(crate::brand::CDS_GOLD_BUTTON);
-            if ui.add(close).clicked() {
+            let label = solidcraft_ui_text::tr_label("Close");
+            let close = ui_kit::button(ui, label, ui_kit::Button::Primary);
+            // CDS fork: the Close button is gold (#C8A96E) with black text, as in the other CDS programs.
+            if ui.is_rect_visible(close.rect) {
+                let radius = solidcraft_theme::Tokens::get().control_radius;
+                let font = egui::TextStyle::Button.resolve(ui.style());
+                ui.painter().rect_filled(close.rect, radius, crate::brand::CDS_GOLD_BUTTON);
+                ui.painter().text(close.rect.center(), egui::Align2::CENTER_CENTER, label, font, egui::Color32::BLACK);
+            }
+            if close.clicked() {
                 close_gold = true;
             }
         });
