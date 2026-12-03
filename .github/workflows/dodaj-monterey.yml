@@ -64,6 +64,7 @@ jobs:
             target/${{ matrix.target }}/release/solidcraft
             target/${{ matrix.target }}/release/solidcraft-cli
             target/${{ matrix.target }}/release/solidcraft-cli-bundle
+            target/${{ matrix.target }}/release/solidcraft.sym.gz
             target/${{ matrix.target }}/release/solidcraft-thumbnail-extension
             target/${{ matrix.target }}/release/solidcraft-preview-extension
           if-no-files-found: error
