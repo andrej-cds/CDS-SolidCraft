@@ -4,7 +4,7 @@
 # Workshop index and asks before it opens or installs anything.
 [Desktop Entry]
 Type=Application
-Name=SolidCraft
+Name=SolidLab
 Comment=Opens Workshop links in SolidCraft
 Exec=solidcraft --open-url %u
 TryExec=solidcraft

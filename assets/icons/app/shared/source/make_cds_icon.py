@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""CDS fork: the app icon on a black plate with a gold border, as the other CDS program icons.
+"""CDS fork: the SolidLab app icon (black plate, gold border, gold cube), drawn by Andrej Cesarek.
 
-Reads mark-gold-512.png (the gold SolidCraft mark) and ../../../branding/cds/cds-letters-mask.png
-(the CDS lettering as an alpha mask), writes every export: Linux PNGs, Windows .ico files, the
-macOS .icns, the web icon, and app_icon_512.rgba (what app_icon.rs draws the window icon from).
+Reads solidlab-1024.png (also kept as solidlab.svg) and writes every export: Linux PNGs, Windows
+.ico files, the macOS .icns, the web icon, and crates/viewport/src/app_icon_512.rgba (what
+app_icon.rs draws the window icon from).
 Run from the repository root: python3 assets/icons/app/shared/source/make_cds_icon.py
 """
 import base64, io, os
@@ -16,24 +16,8 @@ OUT = os.path.join(ROOT, "assets/icons/app")
 
 
 def build(n=1024):
-    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    r, mar = int(n * 0.225), int(n * 0.02)
-    d.rounded_rectangle([mar, mar, n - mar - 1, n - mar - 1], r, fill=(10, 10, 10, 255))
-    inset, bw = int(n * 0.05), int(n * 0.028)
-    d.rounded_rectangle([inset, inset, n - inset - 1, n - inset - 1], int(r * 0.82), outline=GOLD + (255,), width=bw)
-    mk = Image.open(os.path.join(SRC, "mark-gold-512.png")).convert("RGBA")
-    mk = mk.crop(mk.getbbox())
-    mh = int(n * 0.47)
-    mw = int(mk.width * mh / mk.height)
-    img.alpha_composite(mk.resize((mw, mh), Image.LANCZOS), ((n - mw) // 2, int(n * 0.14)))
-    m = Image.open(os.path.join(ROOT, "assets/branding/cds/cds-letters-mask.png")).convert("L")
-    lw = int(n * 0.40)
-    lh = int(m.height * lw / m.width)
-    col = Image.new("RGBA", (lw, lh), GOLD + (255,))
-    col.putalpha(m.resize((lw, lh), Image.LANCZOS))
-    img.alpha_composite(col, ((n - lw) // 2, int(n * 0.685)))
-    return img
+    img = Image.open(os.path.join(SRC, "solidlab-1024.png")).convert("RGBA")
+    return img if img.size == (n, n) else img.resize((n, n), Image.LANCZOS)
 
 
 big = build(1024)
@@ -54,9 +38,9 @@ buf = io.BytesIO()
 sz(256).save(buf, "PNG", optimize=True)
 open(f"{OUT}/web/solidcraft-icon.svg", "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
-    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="SolidCraft by CDS">\n'
+    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="SolidLab">\n'
     f'  <image width="256" height="256" xlink:href="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}"/>\n'
     "</svg>\n"
 )
-open(f"{SRC}/app_icon_512.rgba", "wb").write(sz(512).tobytes())
+open(f"{ROOT}/crates/viewport/src/app_icon_512.rgba", "wb").write(sz(512).tobytes())
 print("icons written")

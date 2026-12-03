@@ -1,0 +1,65 @@
+{
+  "en": {
+    "Author": "Author",
+    "Company": "Company",
+    "Place": "Place",
+    "Website": "Website",
+    "Close": "Close",
+    "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved.": "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved.",
+    "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below."
+  },
+  "sl": {
+    "Author": "Avtor",
+    "Company": "Podjetje",
+    "Place": "Kraj",
+    "Website": "Spletna stran",
+    "Close": "Zapri",
+    "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved.": "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). Vse pravice pridržane.",
+    "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "Zgrajeno na odprtokodnem programu SolidCraft (Tangency Labs, MIT ali Apache-2.0); izvorne licence in zasluge so spodaj."
+  },
+  "ar": {
+    "Author": "المؤلف",
+    "Company": "الشركة",
+    "Place": "المكان",
+    "Website": "الموقع الإلكتروني",
+    "Close": "إغلاق",
+    "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved.": "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). جميع الحقوق محفوظة.",
+    "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "مبني على SolidCraft مفتوح المصدر من Tangency Labs (MIT أو Apache-2.0)؛ التراخيص والإسنادات الأصلية أدناه."
+  },
+  "he": {
+    "Author": "מחבר",
+    "Company": "חברה",
+    "Place": "מקום",
+    "Website": "אתר אינטרנט",
+    "Close": "סגירה",
+    "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved.": "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). כל הזכויות שמורות.",
+    "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "מבוסס על SolidCraft בקוד פתוח של Tangency Labs (MIT או Apache-2.0); הרישיונות וההכרות המקוריים להלן."
+  },
+  "ja": {
+    "Author": "作者",
+    "Company": "会社",
+    "Place": "所在地",
+    "Website": "ウェブサイト",
+    "Close": "閉じる",
+    "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved.": "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved.",
+    "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "Tangency Labs のオープンソース SolidCraft（MIT または Apache-2.0）に基づいています。元のライセンスとクレジットは以下のとおりです。"
+  },
+  "vi": {
+    "Author": "Tác giả",
+    "Company": "Công ty",
+    "Place": "Địa điểm",
+    "Website": "Trang web",
+    "Close": "Đóng",
+    "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved.": "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). Bảo lưu mọi quyền.",
+    "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "Xây dựng trên SolidCraft mã nguồn mở của Tangency Labs (MIT hoặc Apache-2.0); giấy phép và ghi công gốc ở bên dưới."
+  },
+  "zh": {
+    "Author": "作者",
+    "Company": "公司",
+    "Place": "地点",
+    "Website": "网站",
+    "Close": "关闭",
+    "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved.": "© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). 保留所有权利。",
+    "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.": "基于 Tangency Labs 的开源 SolidCraft（MIT 或 Apache-2.0）构建；原始许可证和致谢见下文。"
+  }
+}
