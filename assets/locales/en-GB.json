@@ -175,6 +175,7 @@
   "joint_origin.pick_faces": "Pick two parallel planar faces",
   "joint_origin.snap_optional": "Snap (optional)",
   "joint_origin.snap_same_part": "The snap reference must be on the same placement as the two faces",
+  "keymap.move_key": "Move {key} from {from} to {to}",
   "measure.line_to_centre": "Line to centre",
   "navbar.custom.anchor.bottom_centre": "Bottom centre",
   "navbar.custom.anchor.top_centre": "Top centre",

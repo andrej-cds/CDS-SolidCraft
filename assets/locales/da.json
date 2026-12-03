@@ -2268,6 +2268,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift tilføjer kun; Ctrl / Cmd skifter markeringen",
   "prefs.shift_add_note": "Til: Shift tilføjer, Ctrl / Cmd skifter markeringen. Fra (standard): Begge skifter markeringen.",
   "prefs.shortcuts": "Genveje",
+  "prefs.shortcuts_not_assigned": "Tilføj genvej",
   "prefs.single_surface_analysis": "Brug kun én overfladeanalyse ad gangen",
   "prefs.sketch_align_points": "Justér efter andre skitsepunkter under tegning",
   "prefs.sketch_align_points_note": "Under tegning justeres et punkt samtidig vandret efter ét skitsepunkt og lodret efter et andet med en punkteret hjælpelinje, og klikket beholder begge justeringer. Slået fra: Kun efter det forrige punkt, én akse ad gangen.",

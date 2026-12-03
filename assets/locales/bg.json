@@ -1646,6 +1646,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift само добавя; Ctrl / Cmd превключва",
   "prefs.shift_add_note": "Вкл.: Shift добавя, Ctrl / Cmd превключва. Изкл. (по подразбиране): и двете превключват.",
   "prefs.shortcuts": "Клавишни комбинации",
+  "prefs.shortcuts_not_assigned": "Добавяне на клавишна комбинация",
   "prefs.sketch_exit_view": "Когато скицата приключи",
   "prefs.sketch_exit_view.keep": "Запазване на текущия изглед",
   "prefs.sketch_exit_view.previous": "Връщане към предишния изглед",

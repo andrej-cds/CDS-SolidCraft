@@ -2269,6 +2269,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift lägger bara till; Ctrl / Cmd växlar",
   "prefs.shift_add_note": "På: Shift lägger till, Ctrl / Cmd växlar. Av (standard): båda växlar.",
   "prefs.shortcuts": "Genvägar",
+  "prefs.shortcuts_not_assigned": "Lägg till kortkommando",
   "prefs.single_surface_analysis": "Använd en enda ytanalys",
   "prefs.sketch_align_points": "Rikta in mot andra skisspunkter vid ritning",
   "prefs.sketch_align_points_note": "Vid ritning riktas en punkt in vågrätt mot en skisspunkt och lodrätt mot en annan samtidigt, med en prickad hjälplinje, och klicket behåller båda inriktningarna. Av: endast mot föregående punkt, en axel i taget.",

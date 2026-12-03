@@ -2266,6 +2266,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift samo dodaje; Ctrl / Cmd uključuje i isključuje",
   "prefs.shift_add_note": "Uključeno: Shift dodaje, Ctrl / Cmd uključuje i isključuje. Isključeno (podrazumijevano): oba uključuju i isključuju.",
   "prefs.shortcuts": "Prečice",
+  "prefs.shortcuts_not_assigned": "Dodaj prečicu",
   "prefs.single_surface_analysis": "Koristi samo jednu analizu površi",
   "prefs.sketch_align_points": "Poravnaj s drugim tačkama skice tokom crtanja",
   "prefs.sketch_align_points_note": "Tokom crtanja tačka se istovremeno poravnava vodoravno s jednom tačkom skice i okomito s drugom, uz tačkastu pomoćnu liniju, a klik zadržava oba poravnanja. Isključeno: samo s prethodnom tačkom, po jedna osa.",

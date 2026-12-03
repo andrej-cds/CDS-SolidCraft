@@ -2268,6 +2268,7 @@
   "prefs.shift_add_ctrl_toggle": "A Shift csak hozzáad; a Ctrl / Cmd átkapcsol",
   "prefs.shift_add_note": "Be: a Shift hozzáad, a Ctrl / Cmd átkapcsol. Ki (alapértelmezett): mindkettő átkapcsol.",
   "prefs.shortcuts": "Billentyűparancsok",
+  "prefs.shortcuts_not_assigned": "Billentyűparancs hozzáadása",
   "prefs.single_surface_analysis": "Egyetlen felületelemzés használata",
   "prefs.sketch_align_points": "Igazodás más vázlatpontokhoz rajzolás közben",
   "prefs.sketch_align_points_note": "Rajzolás közben egy pont egyszerre igazodhat vízszintesen az egyik vázlatponthoz és függőlegesen egy másikhoz, pontozott segédvonallal, és a kattintás mindkét igazítást megtartja. Ki: csak az előző ponthoz, egyszerre egy tengely mentén.",

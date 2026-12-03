@@ -2269,6 +2269,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift só engade; Ctrl / Cmd alterna",
   "prefs.shift_add_note": "Activado: Shift engade, Ctrl / Cmd alterna. Desactivado (predeterminado): ambos alternan.",
   "prefs.shortcuts": "Atallos",
+  "prefs.shortcuts_not_assigned": "Engadir atallo",
   "prefs.single_surface_analysis": "Usar unha única análise de superficie",
   "prefs.sketch_align_points": "Aliñar con outros puntos do bosquexo ao debuxar",
   "prefs.sketch_align_points_note": "Ao debuxar, un punto alíñase en horizontal cun punto do bosquexo e en vertical con outro á vez, cunha guía punteada, e o clic conserva os dous aliñamentos. Desactivado: só co punto anterior, un eixe de cada vez.",

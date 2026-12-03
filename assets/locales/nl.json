@@ -2285,6 +2285,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift voegt alleen toe; Ctrl / Cmd schakelt om",
   "prefs.shift_add_note": "Aan: Shift voegt toe, Ctrl / Cmd schakelt om. Uit (standaard): beide schakelen om.",
   "prefs.shortcuts": "Sneltoetsen",
+  "prefs.shortcuts_not_assigned": "Sneltoets toevoegen",
   "prefs.single_surface_analysis": "Eén oppervlakteanalyse tegelijk gebruiken",
   "prefs.sketch_align_points": "Uitlijnen met andere schetspunten tijdens het tekenen",
   "prefs.sketch_align_points_note": "Tijdens het tekenen lijnt een punt tegelijk horizontaal uit met het ene schetspunt en verticaal met een ander, met een gestippelde hulplijn, en de klik behoudt beide uitlijningen. Uit: alleen met het vorige punt, één as tegelijk.",

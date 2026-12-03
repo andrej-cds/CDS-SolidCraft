@@ -2268,6 +2268,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift hanya menambah; Ctrl / Cmd menogol",
   "prefs.shift_add_note": "Dihidupkan: Shift menambah, Ctrl / Cmd menogol. Dimatikan (lalai): kedua-duanya menogol.",
   "prefs.shortcuts": "Pintasan",
+  "prefs.shortcuts_not_assigned": "Tambah pintasan",
   "prefs.single_surface_analysis": "Gunakan satu analisis permukaan sahaja",
   "prefs.sketch_align_points": "Selaraskan dengan titik lakaran lain semasa melukis",
   "prefs.sketch_align_points_note": "Semasa melukis, titik diselaraskan secara mendatar dengan satu titik lakaran dan secara menegak dengan titik lain pada masa yang sama, dengan panduan bertitik, dan klik mengekalkan kedua-dua penjajaran. Mati: hanya dengan titik sebelumnya, satu paksi pada satu masa.",

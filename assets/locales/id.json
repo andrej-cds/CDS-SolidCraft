@@ -2268,6 +2268,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift hanya menambah; Ctrl / Cmd mengalihkan",
   "prefs.shift_add_note": "Aktif: Shift menambah, Ctrl / Cmd mengalihkan. Nonaktif (default): keduanya mengalihkan.",
   "prefs.shortcuts": "Pintasan",
+  "prefs.shortcuts_not_assigned": "Tambahkan pintasan",
   "prefs.single_surface_analysis": "Gunakan satu analisis permukaan",
   "prefs.sketch_align_points": "Sejajarkan dengan titik sketsa lain saat menggambar",
   "prefs.sketch_align_points_note": "Saat menggambar, sebuah titik sejajar secara horizontal dengan satu titik sketsa dan secara vertikal dengan titik lain sekaligus, dengan pemandu titik-titik, dan klik mempertahankan kedua perataan itu. Mati: hanya dengan titik sebelumnya, satu sumbu setiap kali.",

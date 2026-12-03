@@ -1541,6 +1541,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift só adiciona; Ctrl / Cmd alterna",
   "prefs.shift_add_note": "Ativado: Shift adiciona, Ctrl / Cmd alterna. Desativado (predefinição): ambos alternam.",
   "prefs.shortcuts": "Atalhos",
+  "prefs.shortcuts_not_assigned": "Adicionar atalho",
   "prefs.sketch_exit_view": "Quando um esboço termina",
   "prefs.sketch_exit_view.keep": "Manter a vista atual",
   "prefs.sketch_exit_view.previous": "Voltar à vista anterior",

@@ -1158,6 +1158,12 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/model/weld_type_stud.svg | Nathan-Dane | original icon master (64 grid) | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/weld_type_ultrasonic.svg | Nathan-Dane | original icon master (64 grid) | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
 | assets/platforms/linux/io.tangencylabs.solidcraft.workshop-links.desktop | SolidCraft contributors | Written for SolidCraft | Apache-2.0 |
+| assets/locales/pending/assistant-mcp-bridge.json | SolidCraft contributors | Original Assistant bridge tool names and translations | MIT OR Apache-2.0 |
+| `assets/locales/pending/descriptive-mouse-mappings.json` | SolidCraft contributors | Original mouse mapping labels and preference text, with translations | MIT OR Apache-2.0 |
+| assets/locales/pending/drive-joints-filter-constrained.json | SolidCraft contributors | Original Drive Joints constraint and suppression notices | MIT OR Apache-2.0 |
+| crates/io/src/native_cad/fixtures/loose_block.FCStd | SolidCraft contributors | original test compound of a 10 × 20 × 30 mm box, a wire of 4 of its own edges, a line and a point clear of it, saved by FreeCAD 26.3 run as an external program (`make_loose_block_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
+| `assets/locales/pending/hole-remember-last.json` | SolidCraft contributors | Original Hole dialog remember-last-settings option labels and translations | MIT OR Apache-2.0 |
+| assets/locales/pending/native-picker-unavailable.json | SolidCraft contributors | Original native file dialog recovery message and translations | MIT OR Apache-2.0 |
 
 ## Code adapted from sibling projects
 

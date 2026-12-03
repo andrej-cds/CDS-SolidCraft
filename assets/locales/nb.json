@@ -2277,6 +2277,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift legger bare til; Ctrl / Cmd veksler",
   "prefs.shift_add_note": "På: Shift legger til, Ctrl / Cmd veksler. Av (standard): begge veksler.",
   "prefs.shortcuts": "Snarveier",
+  "prefs.shortcuts_not_assigned": "Legg til hurtigtast",
   "prefs.single_surface_analysis": "Bruk én overflateanalyse om gangen",
   "prefs.sketch_align_points": "Juster etter andre skissepunkter under tegning",
   "prefs.sketch_align_points_note": "Under tegning justeres et punkt vannrett etter ett skissepunkt og loddrett etter et annet samtidig, med en prikket hjelpelinje, og klikket beholder begge justeringene. Av: bare etter forrige punkt, én akse om gangen.",

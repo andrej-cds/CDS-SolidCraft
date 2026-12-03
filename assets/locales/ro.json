@@ -2268,6 +2268,7 @@
   "prefs.shift_add_ctrl_toggle": "Shift doar adaugă; Ctrl / Cmd comută",
   "prefs.shift_add_note": "Activat: Shift adaugă, Ctrl / Cmd comută. Dezactivat (implicit): ambele comută.",
   "prefs.shortcuts": "Comenzi rapide",
+  "prefs.shortcuts_not_assigned": "Adaugă comandă rapidă",
   "prefs.single_surface_analysis": "Folosește o singură analiză de suprafață",
   "prefs.sketch_align_points": "Aliniază cu alte puncte de schiță în timpul desenării",
   "prefs.sketch_align_points_note": "În timpul desenării, un punct se aliniază simultan pe orizontală cu un punct de schiță și pe verticală cu altul, cu un ghid punctat, iar clicul păstrează ambele alinieri. Dezactivat: doar cu punctul anterior, pe o singură axă odată.",
