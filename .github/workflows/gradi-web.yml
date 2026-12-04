@@ -1,0 +1,60 @@
+# CDS fork: builds the web app (wasm) of an already published release and adds it to that release,
+# then publishes it on GitHub Pages. For releases made while the Web job of release.yml is off.
+name: Build web app
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v0.53.0"
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  web:
+    name: Web (wasm)
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      TRUNK_VERSION: 0.21.14
+    steps:
+      - name: Version from the tag
+        run: echo "SOLIDCRAFT_VERSION=${TAG#v}" >> "$GITHUB_ENV"
+        env:
+          TAG: ${{ inputs.tag }}
+      # The free runner (16 GB) loses the wasm build to memory, so add swap.
+      - name: Add swap on the runner
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: dtolnay/rust-toolchain@1.99.1
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          key: release-web
+      - name: Install trunk
+        run: |
+          curl -fsSL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "$HOME/.cargo/bin" trunk
+      - name: Build and zip
+        run: packaging/web/package.sh
+      - name: Add to the release and its checksums
+        run: |
+          cd dist/release
+          ls -l
+          gh release download "${{ inputs.tag }}" --pattern SHA256SUMS.txt --dir ../../sums
+          { grep -v 'solidcraft-web-' ../../sums/SHA256SUMS.txt; sha256sum -- solidcraft-web-*.zip; } > SHA256SUMS.txt
+          gh release upload "${{ inputs.tag }}" --clobber -- solidcraft-web-*.zip SHA256SUMS.txt
+      - name: Publish on GitHub Pages
+        run: gh workflow run pages-cds.yml --ref main
