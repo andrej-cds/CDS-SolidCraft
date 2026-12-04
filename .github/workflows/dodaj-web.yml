@@ -27,7 +27,8 @@ jobs:
         run: |
           gh run download "${{ inputs.run_id }}" --name release-web --dir web
           cd web
+          for f in solidcraft-web-*.zip; do [ -e "$f" ] && mv -- "$f" "SolidLab-${f#solidcraft-}"; done || true
           ls -l
           gh release download "${{ inputs.tag }}" --pattern SHA256SUMS.txt --dir ../sums
-          { cat ../sums/SHA256SUMS.txt; sha256sum -- solidcraft-web-*.zip; } > SHA256SUMS.txt
-          gh release upload "${{ inputs.tag }}" --clobber -- solidcraft-web-*.zip SHA256SUMS.txt
+          { cat ../sums/SHA256SUMS.txt; sha256sum -- SolidLab-web-*.zip; } > SHA256SUMS.txt
+          gh release upload "${{ inputs.tag }}" --clobber -- SolidLab-web-*.zip SHA256SUMS.txt

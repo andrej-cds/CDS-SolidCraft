@@ -1,5 +1,5 @@
 # CDS fork: builds a macOS Monterey (macOS 12) disk image of an already published release and adds
-# it to that release as solidcraft-<version>-macos-monterey.dmg. Started by hand (Actions > Add macOS
+# it to that release as SolidLab-<version>-macos-monterey.dmg. Started by hand (Actions > Add macOS
 # Monterey disk image > Run workflow). It builds only this file; the release build is not run again
 # and no existing release file is replaced (the checksum list only gains one line).
 name: Add macOS Monterey disk image
@@ -126,8 +126,8 @@ jobs:
         run: |
           version="${TAG#v}"
           mkdir out
-          cp "dist/release/solidcraft-$version-macos-universal.dmg" "out/solidcraft-$version-macos-monterey.dmg"
+          cp "dist/release/solidcraft-$version-macos-universal.dmg" "out/SolidLab-$version-macos-monterey.dmg"
           ls -l out
           gh release download "$TAG" --pattern SHA256SUMS.txt --dir sums
-          { grep -v 'macos-monterey.dmg' sums/SHA256SUMS.txt || true; (cd out && shasum -a 256 "solidcraft-$version-macos-monterey.dmg"); } > out/SHA256SUMS.txt
-          gh release upload "$TAG" --clobber -- "out/solidcraft-$version-macos-monterey.dmg" out/SHA256SUMS.txt
+          { grep -v 'macos-monterey.dmg' sums/SHA256SUMS.txt || true; (cd out && shasum -a 256 "SolidLab-$version-macos-monterey.dmg"); } > out/SHA256SUMS.txt
+          gh release upload "$TAG" --clobber -- "out/SolidLab-$version-macos-monterey.dmg" out/SHA256SUMS.txt

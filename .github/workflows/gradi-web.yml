@@ -52,9 +52,10 @@ jobs:
       - name: Add to the release and its checksums
         run: |
           cd dist/release
+          for f in solidcraft-web-*.zip; do mv -- "$f" "SolidLab-${f#solidcraft-}"; done
           ls -l
           gh release download "${{ inputs.tag }}" --pattern SHA256SUMS.txt --dir ../../sums
-          { grep -v 'solidcraft-web-' ../../sums/SHA256SUMS.txt; sha256sum -- solidcraft-web-*.zip; } > SHA256SUMS.txt
-          gh release upload "${{ inputs.tag }}" --clobber -- solidcraft-web-*.zip SHA256SUMS.txt
+          { grep -v -e 'solidcraft-web-' -e 'SolidLab-web-' ../../sums/SHA256SUMS.txt; sha256sum -- SolidLab-web-*.zip; } > SHA256SUMS.txt
+          gh release upload "${{ inputs.tag }}" --clobber -- SolidLab-web-*.zip SHA256SUMS.txt
       - name: Publish on GitHub Pages
         run: gh workflow run pages-cds.yml --ref main
